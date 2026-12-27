@@ -1,0 +1,622 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f0c5d4;
+  --color-on-primary: #604734;
+  --color-secondary: #f6d8d6;
+  --color-on-secondary: #604734;
+  --color-tertiary: #faf0a6;
+  --color-on-tertiary: #604734;
+  --color-sky-accent: #b0e2f5;
+  --color-on-sky-accent: #604734;
+  --color-surface: #fcf7d9;
+  --color-on-surface: #604734;
+  --color-surface-container: #f6f2d4;
+  --color-surface-container-low: #fffdef;
+  --color-cocoa-surface: #604734;
+  --color-on-cocoa-surface: #fcf7d9;
+  --color-outline: #604734;
+  --color-outline-variant: #b7a9a0;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --font-display: "Reenie Beanie", cursive, sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+  --font-handwriting: "Reenie Beanie", cursive, sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+}
+
+/* Custom typography helper classes matching Stitch token scale */
+.text-display-lg {
+  font-size: 96px;
+  line-height: 96px;
+  letter-spacing: -1px;
+  font-weight: 400;
+}
+.text-headline-xl {
+  font-size: 64px;
+  line-height: 72px;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+.text-headline-xl-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+.text-headline-md {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+.text-title-lg {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+.text-title-md {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+}
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+}
+.text-handwriting-md {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Fountain pen nib cursor (#FFFDF7 off-white, #F9EBB2 butter-yellow, #7A5C38 outline, tip at 12 21) */
+html,
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v4l-1.5 1.5H8.5L7 7V3z' fill='%23F9EBB2' stroke='%237A5C38' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M8.5 8.5h7L18 13.5L12 21L6 13.5L8.5 8.5z' fill='%23FFFDF7' stroke='%237A5C38' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='13.5' r='1.7' fill='%23F9EBB2' stroke='%237A5C38' stroke-width='1.1'/%3E%3Cline x1='12' y1='15.2' x2='12' y2='21' stroke='%237A5C38' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 12 21, auto;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v4l-1.5 1.5H8.5L7 7V3z' fill='%23F9EBB2' stroke='%237A5C38' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M8.5 8.5h7L18 13.5L12 21L6 13.5L8.5 8.5z' fill='%23FFFDF7' stroke='%237A5C38' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='13.5' r='1.7' fill='%23F9EBB2' stroke='%237A5C38' stroke-width='1.1'/%3E%3Cline x1='12' y1='15.2' x2='12' y2='21' stroke='%237A5C38' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 12 21, pointer;
+}
+
+/* Delicate butter-yellow (#F9EBB2) & off-white (#FFFDF7) scalloped lace edge */
+.lace-edge-top {
+  background-image: radial-gradient(circle at 12px 12px, #FFFDF7 8px, #F9EBB2 8.5px, #F9EBB2 10.5px, transparent 11px);
+  background-size: 24px 14px;
+  background-repeat: repeat-x;
+}
+
+.lace-edge-bottom {
+  background-image: radial-gradient(circle at 12px 2px, #FFFDF7 8px, #F9EBB2 8.5px, #F9EBB2 10.5px, transparent 11px);
+  background-size: 24px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Ruled notebook paper background for Hero */
+.notebook-paper {
+  background-color: #fcf7d9;
+  background-image:
+    linear-gradient(rgba(96, 71, 52, 0.08) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(240, 197, 212, 0.55) 2px, transparent 2px);
+  background-size: 100% 40px, 100% 100%;
+  background-position: 0 0, 10vw 0;
+}
+
+/* Floating stars animation */
+@keyframes starFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+.star-float {
+  animation: starFloat 3.4s ease-in-out infinite alternate;
+}
+
+/* Animated doll gentle bob and sway */
+@keyframes dollFloat {
+  0% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+}
+.doll-animated {
+  animation: dollFloat 4.2s ease-in-out infinite;
+}
+
+/* Rocket intro animations: gentle prep wiggle -> anticipation -> vertical liftoff */
+@keyframes rocketPrepAndLaunch {
+  0% {
+    transform: translateY(0px) rotate(-3deg) scale(1);
+    opacity: 1;
+  }
+  8% {
+    transform: translateY(-2px) rotate(3.5deg) scale(1);
+    opacity: 1;
+  }
+  16% {
+    transform: translateY(1px) rotate(-3.5deg) scale(1);
+    opacity: 1;
+  }
+  24% {
+    transform: translateY(-2px) rotate(2.5deg) scale(1);
+    opacity: 1;
+  }
+  30% {
+    /* Anticipation crouch before takeoff */
+    transform: translateY(5px) rotate(0deg) scale(1.03, 0.96);
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(6px) rotate(0deg) scale(1.04, 0.95);
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(-18px) rotate(-1deg) scale(0.98, 1.03);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-28vh) rotate(1deg) scale(0.96, 1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-85vh) rotate(0deg) scale(0.92);
+    opacity: 0;
+  }
+}
+.rocket-launch {
+  animation: rocketPrepAndLaunch 4.2s cubic-bezier(0.32, 0, 0.24, 1) forwards;
+}
+
+@keyframes rocketFlame {
+  0%, 100% {
+    transform: scaleY(0.88) scaleX(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(1.08);
+    opacity: 1;
+  }
+}
+.rocket-flame {
+  transform-origin: top center;
+  animation: rocketFlame 0.22s ease-in-out infinite;
+}
+
+@keyframes rocketGlowTrail {
+  0%, 34% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scaleY(0.8);
+  }
+  75% {
+    opacity: 0.95;
+    transform: scaleY(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1.6);
+  }
+}
+.rocket-trail {
+  transform-origin: top center;
+  animation: rocketGlowTrail 4.2s ease-out forwards;
+}
+
+@keyframes smokePuff {
+  0%, 34% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  44% {
+    opacity: 0.95;
+    transform: translate(var(--smoke-x, 0px), 6px) scale(0.9);
+  }
+  75% {
+    opacity: 0.65;
+    transform: translate(calc(var(--smoke-x, 0px) * 1.6), 22px) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--smoke-x, 0px) * 2), 34px) scale(1.7);
+  }
+}
+.smoke-puff {
+  animation: smokePuff 4.2s ease-out forwards;
+}
+
+@keyframes sparkleBurst {
+  0%, 32% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(var(--spark-x, 12px), var(--spark-y, -24px)) scale(1.1) rotate(25deg);
+  }
+  78% {
+    opacity: 0.9;
+    transform: translate(calc(var(--spark-x, 12px) * 1.4), calc(var(--spark-y, -24px) * 1.8)) scale(0.85) rotate(60deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--spark-x, 12px) * 1.7), calc(var(--spark-y, -24px) * 2.2)) scale(0.2) rotate(90deg);
+  }
+}
+.sparkle-burst {
+  animation: sparkleBurst 4.2s ease-out forwards;
+}
+
+/* Hanging plush doll gentle pendulum swing */
+@keyframes dollPendulum {
+  0% {
+    transform: rotate(-4.5deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+  100% {
+    transform: rotate(-4.5deg);
+  }
+}
+.hanging-doll-swing {
+  transform-origin: top center;
+  animation: dollPendulum 4.6s ease-in-out infinite;
+}
+
+/* Decorative scrapbook doodle animations */
+@keyframes doodleTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.14) rotate(8deg);
+    opacity: 1;
+  }
+}
+.doodle-twinkle {
+  animation: doodleTwinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes doodleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+.doodle-float {
+  animation: doodleFloat 4.4s ease-in-out infinite;
+}
+
+@keyframes doodleBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.04);
+  }
+}
+.doodle-bounce {
+  animation: doodleBounce 3.6s ease-in-out infinite;
+}
+
+@keyframes butterflyDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-4deg);
+  }
+  33% {
+    transform: translate(7px, -8px) rotate(4deg);
+  }
+  66% {
+    transform: translate(-4px, -12px) rotate(-2deg);
+  }
+}
+.doodle-butterfly {
+  animation: butterflyDrift 5.4s ease-in-out infinite;
+}
+
+/* Soft cartoon scrapbook scroll-entry & interactive transitions */
+@keyframes stickerPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.cartoon-sticker-in {
+  animation: stickerPopIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes doodlePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-14deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.1) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.doodle-pop-in {
+  animation: doodlePopIn 580ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes signSwayIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-3deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(2px) rotate(2deg);
+  }
+  80% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+.sign-sway-in {
+  transform-origin: top center;
+  animation: signSwayIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes windowPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.01) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.window-pop-in {
+  animation: windowPopIn 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pageTurnNext {
+  0% {
+    opacity: 0.35;
+    transform: translateX(18px) rotate(0.8deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+.page-turn-next {
+  animation: pageTurnNext 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageTurnPrev {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-18px) rotate(-0.8deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+.page-turn-prev {
+  animation: pageTurnPrev 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes laptopGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(250, 240, 166, 0.16), 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px rgba(240, 197, 212, 0.32), 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+}
+.laptop-ambient-glow {
+  animation: laptopGlowPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes arrowDraw {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.doodle-draw-path {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+}
+.doodle-draw-animate .doodle-draw-path {
+  animation: arrowDraw 900ms ease-out both;
+}
+
+/* Soft cartoon press feedback on interactive buttons */
+.cartoon-press {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease-out, background-color 150ms ease;
+}
+.cartoon-press:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+/* 3D Scrapbook tactile depth & puffy stickers */
+.paper-3d {
+  box-shadow:
+    5px 6px 0 #604734,
+    0 12px 24px -10px rgba(96, 71, 52, 0.24);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease;
+}
+.paper-3d:hover {
+  box-shadow:
+    7px 9px 0 #604734,
+    0 18px 30px -10px rgba(96, 71, 52, 0.3);
+}
+
+.puffy-sticker {
+  filter: drop-shadow(2px 3px 0 rgba(96, 71, 52, 0.22));
+}
+
+@keyframes heartPop {
+  0%, 100% {
+    transform: scale(1) rotate(-6deg);
+  }
+  45% {
+    transform: scale(1.13) rotate(4deg);
+  }
+  70% {
+    transform: scale(0.96) rotate(-3deg);
+  }
+}
+.doodle-heart-pop {
+  animation: heartPop 3.4s ease-in-out infinite;
+}
+
+/* Soft 3D Laptop Perspective & Realistic Depth */
+.laptop-3d-stage {
+  perspective: 1100px;
+}
+.laptop-3d-lid {
+  transform: rotateX(1.5deg);
+  transform-origin: bottom center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.laptop-3d-stage:hover .laptop-3d-lid {
+  transform: rotateX(0deg);
+}
+.laptop-3d-base {
+  transform: rotateX(14deg);
+  transform-origin: top center;
+  box-shadow:
+    0 6px 0 #4a3525,
+    0 18px 28px -8px rgba(32, 20, 12, 0.45);
+}
+
+/* Ripped paper edge filter */
+.ripped-svg {
+  filter: url(#paper-tear-filter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-float,
+  .doll-animated,
+  .rocket-launch,
+  .rocket-flame,
+  .rocket-trail,
+  .smoke-puff,
+  .sparkle-burst,
+  .hanging-doll-swing,
+  .doodle-twinkle,
+  .doodle-float,
+  .doodle-bounce,
+  .doodle-butterfly,
+  .doodle-heart-pop,
+  .cartoon-sticker-in,
+  .doodle-pop-in,
+  .sign-sway-in,
+  .window-pop-in,
+  .page-turn-next,
+  .page-turn-prev,
+  .laptop-ambient-glow,
+  .doodle-draw-animate .doodle-draw-path {
+    animation: none !important;
+  }
+  .cartoon-press,
+  .paper-3d,
+  .laptop-3d-lid {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,29 @@
+HOW TO ADD YOUR OWN PHOTOGRAPHS
+================================
+
+1. Drop your photo files directly into THIS folder:
+   src/assets/photos/
+
+2. Supported image formats:
+   .jpg, .jpeg, .png, .webp, .avif
+
+3. Easiest way (zero code edits needed!):
+   Name your photos using any of these slot names (with any supported extension):
+
+   - hero-doll.jpg          -> Main Hero framed picture ("lilie_doll.png")
+   - about-polaroid.jpg     -> About Me left tilted polaroid ("little_joys.jpg")
+   - about-portrait.jpg     -> About Me right portrait card ("lilie_portrait.jpg")
+   - laptop-wallpaper.jpg   -> Background wallpaper inside the pink myOS laptop
+   - moment-1.jpg           -> Scrapbook Polaroid 1 ("Morning Pages") & Page 01
+   - moment-2.jpg           -> Scrapbook Polaroid 2 ("Pastel Dusk") & Page 02
+   - moment-3.jpg           -> Scrapbook Polaroid 3 ("Desk Keepsakes") & Page 03
+   - scrapbook-portrait.jpg -> Scrapbook Page 04 (defaults to about-portrait if omitted)
+
+4. Prefer your own custom filenames (for example: "beach-day.jpg")?
+   Drop "beach-day.jpg" into this folder, then open:
+   src/data/portfolioData.ts
+   and update the matching name in LOCAL_PHOTO_FILENAMES (e.g. moment2: 'beach-day').
+
+5. Removing a photo:
+   If you delete a photo from this folder, the website automatically falls back
+   to its original built-in placeholder image with no broken links.
