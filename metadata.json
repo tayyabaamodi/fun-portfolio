@@ -1,0 +1,6 @@
+{
+  "name": "Tayyaba (Lilie) | Personal Digital Universe",
+  "description": "A cozy, interactive Y2K scrapbook personal portfolio website for Tayyaba (Lilie), featuring an interactive pink laptop desktop, polaroid scrapbook, and live drawing canvas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
